@@ -1,6 +1,6 @@
 <!--
 title: Roth conversions
-description: The 22% and 24% Roth buckets, exactly when and how much the planner converts each year, when the tax is paid, worked examples and the trade-offs.
+description: The 12%, 22% and 24% Roth buckets, exactly when and how much the planner converts each year, when the tax is paid, worked examples and the trade-offs.
 -->
 <h1>Roth conversions</h1>
 <p class="lead">A Roth conversion moves money from a traditional IRA or 401(k) into a Roth account. You pay income tax
@@ -17,8 +17,8 @@ your tax bracket is lower than it will be later can lower your lifetime taxes.</
 <h2 id="why">Why convert?</h2>
 <ul>
   <li><strong>Pay a known rate now instead of a higher one later.</strong> RMDs, Social Security and, for a surviving
-    spouse, the narrower single brackets can push later income into the 32% bracket or above. Filling the 22% or 24%
-    bracket now, while you still control your income, can cost less overall.</li>
+    spouse, the narrower single brackets can push later income into the 32% bracket or above. Filling the 12%, 22% or
+    24% bracket now, while you still control your income, can cost less overall.</li>
   <li><strong>Smaller RMDs later.</strong> A smaller IRA means smaller <a href="rmds.html">required distributions</a>
     in your 70s and 80s, which could otherwise push you into higher brackets.</li>
   <li><strong>Less tax on Social Security and lower Medicare premiums later</strong>, because Roth withdrawals are not
@@ -31,25 +31,28 @@ test.</p>
 
 <h2 id="buckets">Roth buckets</h2>
 <p>A <strong>Roth bucket</strong> is a federal tax bracket to fill. The planner's buckets are the
-<strong>3rd and 4th federal brackets - 22% and 24%</strong> - for your filing status:</p>
+<strong>2nd, 3rd and 4th federal brackets - 12%, 22% and 24%</strong> - for your filing status:</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Bucket</th><th class="num">Single: fill taxable income up to</th><th class="num">Married filing jointly: up to</th></tr></thead>
   <tbody>
+    <tr><td>12%</td><td class="num">$50,400</td><td class="num">$100,800</td></tr>
     <tr><td>22%</td><td class="num">$105,700</td><td class="num">$211,400</td></tr>
     <tr><td>24%</td><td class="num">$201,775</td><td class="num">$403,550</td></tr>
   </tbody>
 </table></div>
 <p>These are 2026 limits. Each later year they rise with the tax forms inflation rate, and they follow the filing
 status: married limits while both tax payers are alive, single limits after the first death. A plan keeps the buckets
-it was created with, so plans created by earlier versions still use 10%, 12% and 22%.</p>
+it was created with, so plans created before this bucket was added still use 22% and 24% only, and even earlier plans
+use 10%, 12% and 22%.</p>
 <figure>
-  <img src="assets/img/charts/roth-buckets.svg" alt="Bars showing how much a single person with no other income converts to fill the 22% and 24% brackets" width="760" height="240">
+  <img src="assets/img/charts/roth-buckets.svg" alt="Bars showing how much a single person with no other income converts to fill the 12%, 22% and 24% brackets" width="760" height="300">
 </figure>
-<p>For a single person with no other income in 2026, filling the 22% bucket means converting {{roth22Convert}}
-(federal tax {{roth22Tax}}), and filling the 24% bucket means converting {{roth24Convert}} (federal tax
-{{roth24Tax}}). The conversion is larger than the bracket because the standard deduction ($16,100) comes first. Any
-other income - wages, a pension, taxable Social Security, dividends, RMDs, IRA withdrawals - uses up part of the
-bucket, so less is converted. State tax is extra.</p>
+<p>For a single person with no other income in 2026, filling the 12% bucket means converting {{roth12Convert}}
+(federal tax {{roth12Tax}}), filling the 22% bucket means converting {{roth22Convert}} (federal tax {{roth22Tax}}),
+and filling the 24% bucket means converting {{roth24Convert}} (federal tax {{roth24Tax}}). The conversion is larger
+than the bracket because the standard deduction ($16,100) comes first. Any other income - wages, a pension, taxable
+Social Security, dividends, RMDs, IRA withdrawals - uses up part of the bucket, so less is converted. State tax is
+extra.</p>
 
 <h2 id="rules">How the planner converts, step by step</h2>
 <ol>
@@ -59,24 +62,33 @@ bucket, so less is converted. State tax is extra.</p>
     those bills can take money from an IRA or 401(k), or sell investments at a gain - both are taxable income - so the
     planner waits until all of them are on the year's return before it measures the room left in the bucket.</li>
   <li><strong>Who converts.</strong> Each tax payer who is alive and has not reached their RMD start age (72, 73 or 75,
-    depending on year of birth). Tax payer 1 goes first, then tax payer 2. A married couple files one return, so they
-    share one bucket: tax payer 2 converts only the room tax payer 1 left, for example when tax payer 1's IRA is empty
-    or their RMDs have started.</li>
-  <li><strong>How much.</strong> The <em>room</em> is the bucket's top minus the year's taxable income so far. The
-    planner converts the largest amount that brings taxable income up to the top and not past it. If taxable income is
-    already at or above the top, nothing is converted that year.</li>
-  <li><strong>From where, to where.</strong> The money comes from the tax payer's own IRA and 401(k) accounts in
-    proportion to their balances (investments that lost value that year are used last) and goes into their own Roth
-    account. If they have no Roth, the first Roth account in the plan is used. With no Roth account holding an
-    investment, nothing is converted.</li>
+    depending on year of birth) - working or retired, in any plan year. Tax payer 1 goes first, then tax payer 2. A
+    married couple files one return, so they share one bucket: tax payer 2 converts only the room tax payer 1 left,
+    for example when tax payer 1's IRA is empty or their RMDs have started.</li>
+  <li><strong>How much.</strong> The <em>room</em> is the bucket's top minus the year's taxable income so far - wages
+    and pensions still being earned that year narrow the room exactly like any other income. The planner converts the
+    largest amount that brings taxable income up to the top and not past it. If taxable income is already at or above
+    the top, nothing is converted that year.</li>
+  <li><strong>From where, to where.</strong> The tax payer's own IRA investments convert first - in proportion to
+    their balances, investments that lost value that year used last - then, once the IRA is empty, their own 401(k)
+    investments the same way. IRA money often includes nondeductible (after-tax) basis and so is only partly taxable
+    (see Form 8606 below), while a 401(k) dollar is always fully taxable, so converting the IRA first uses the
+    cheaper money and leaves more room in the bucket. It all goes into the tax payer's own Roth account; with no Roth,
+    the first Roth account in the plan is used. With no Roth account holding an investment, nothing is converted.</li>
   <li><strong>On the tax form.</strong> A conversion is reported on Form 1040 line 4a (from an IRA) or 5a (from a
-    401(k)) and shown as <em>Roth Conversion</em> in the cash flows. It moves your own money between accounts, so it is
-    not an expense and does not appear in the income and expense table.</li>
+    401(k)) and shown as <em>Roth Conversion</em> in the cash flows. It moves your own money between accounts, so it
+    is not an expense and does not appear in the income and expense table. An IRA conversion also goes on
+    <strong>Form 8606 Part II</strong>, which works out how much of it is basis (already taxed, so not taxed again)
+    using that tax payer's own IRA basis - a starting balance's basis, plus any money contributed to an IRA during the
+    plan (always treated as nondeductible). Each tax payer's basis is entirely their own and is never shared with a
+    spouse's, even when they file one joint return; only the resulting taxable amounts are added together for the
+    joint Form 1040.</li>
   <li><strong>The tax is paid next year.</strong> The conversion's federal and state tax is on this year's return and
     is paid by Auto in step 6 of the next year, with the rest of that year's taxes - from savings first, which is
     usually what you want. If Auto has to take it from an IRA, that withdrawal is income of the next year and uses part
     of the next year's bucket.</li>
 </ol>
+
 
 <h2 id="example">Example: the room left in the bucket</h2>
 <p>Pat is single, 63 and retired, with a {{rothExPension}} pension. Pat's savings are used up, so Auto takes the
@@ -149,9 +161,9 @@ so taxable income rises by more than the amount converted. The planner converts 
 that lands exactly on the top.</p>
 
 <h2 id="run-plan">Run Plan and the Roth buckets</h2>
-<p><strong>Run Plan</strong> runs every combination of ages three ways - no conversions, the 22% bucket and the 24%
-bucket - in both markets. In the <a href="plan-results.html#choose-scenario">scenario list</a>, compare scenarios
-that differ only in the <em>Roth</em> column to see the same ages with and without conversions.</p>
+<p><strong>Run Plan</strong> runs every combination of ages four ways - no conversions, the 12% bucket, the 22% bucket
+and the 24% bucket - in both markets. In the <a href="plan-results.html#choose-scenario">scenario list</a>, compare
+scenarios that differ only in the <em>Roth</em> column to see the same ages with and without conversions.</p>
 
 <div class="callout warn">
   <span class="title">Watch the side effects</span>

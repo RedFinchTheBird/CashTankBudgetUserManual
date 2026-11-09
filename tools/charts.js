@@ -546,12 +546,12 @@ function irmaaLookback() {
 // Roth conversions
 //------------------------------------------------------------------------------
 function rothBuckets(values) {
-  const W = 760, H = 240, x0 = 110, w = 470, maxX = 230000;
+  const W = 760, H = 300, x0 = 110, w = 470, maxX = 230000;
   const sx = v => x0 + (v / maxX) * w;
   const ded = D.DEDUCTIONS.standard.single;
   let b = header('Roth buckets: convert until taxable income reaches the top of a bracket', 'Single, no other income, 2026 (federal tax shown; state tax is extra)');
   const fills = [COLOR.border, COLOR.blueLight, COLOR.blueMid, COLOR.blue, COLOR.blueDark];
-  [[22, 2], [24, 3]].forEach(([rate, bi], row) => {
+  [[12, 1], [22, 2], [24, 3]].forEach(([rate, bi], row) => {
     const y = 70 + row * 70, top = D.FEDERAL.single[bi];
     b += T(x0 - 12, y + 22, `${rate}% bucket`, { anchor: 'end', size: 12.5, weight: 600 });
     let lower = 0;
@@ -685,7 +685,7 @@ function yearCodes() {
 function optimizerCombos() {
   const W = 760, H = 250;
   let b = header('How many scenarios Run Plan tries', 'Every combination of the distinct choices you entered (example with three of each)');
-  const items = [['3', 'TP1 retirement', 'ages'], ['3', 'TP1 claim', 'ages'], ['3', 'TP2 retirement', 'ages'], ['3', 'TP2 claim', 'ages'], ['3', 'Roth: none,', '22%, 24%'], ['2', 'markets:', 'normal, down']];
+  const items = [['3', 'TP1 retirement', 'ages'], ['3', 'TP1 claim', 'ages'], ['3', 'TP2 retirement', 'ages'], ['3', 'TP2 claim', 'ages'], ['4', 'Roth: none, 12%,', '22%, 24%'], ['2', 'markets:', 'normal, down']];
   items.forEach(([v, a, c], i) => {
     const x = 14 + i * 116;
     b += R(x, 66, 92, 84, COLOR.blueFaint, { stroke: COLOR.border, rx: 8 });
@@ -693,8 +693,8 @@ function optimizerCombos() {
     b += TL(x + 46, 118, [a, c], { anchor: 'middle', size: 10.5, color: COLOR.text, lineHeight: 13 });
     if (i < items.length - 1) b += T(x + 104, 112, 'x', { anchor: 'middle', size: 16, weight: 700, color: COLOR.slate });
   });
-  b += T(W / 2, 186, '= 486 scenarios with two tax payers', { anchor: 'middle', size: 16, weight: 700, color: COLOR.blueDark });
-  b += T(W / 2, 212, 'One tax payer: 3 x 3 x 3 x 2 = 54 scenarios. Repeated ages count once.', { anchor: 'middle', size: 12, color: COLOR.muted });
+  b += T(W / 2, 186, '= 648 scenarios with two tax payers', { anchor: 'middle', size: 16, weight: 700, color: COLOR.blueDark });
+  b += T(W / 2, 212, 'One tax payer: 3 x 3 x 4 x 2 = 72 scenarios. Repeated ages count once.', { anchor: 'middle', size: 12, color: COLOR.muted });
   return svgDoc(W, H, 'Run Plan scenario count', b);
 }
 
