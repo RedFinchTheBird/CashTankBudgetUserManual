@@ -78,9 +78,10 @@ date). Blue bars are growth, red bars are years when the price fell, green is yi
 <figure>
   <img src="assets/img/charts/asset-averages.svg" alt="Bar chart of each asset class's compound average growth and average yield" width="760" height="384">
 </figure>
-<p>When you leave an investment's growth or yield blank, the normal market uses its class's long-run average over the
-whole history: the <strong>compound</strong> average growth (the steady rate that ends at the same place) and the
-simple average yield.</p>
+<p>Every asset class shows its own <strong>Avg growth</strong> and <strong>Avg yield</strong>, read-only columns next
+to its 1040 boxes. They are the class's long-run average over the whole history - the <strong>compound</strong>
+average growth (the steady rate that ends at the same place) and the simple average yield - and every investment in
+that class uses them in the normal market. There is nothing to set on the investment itself.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Asset class</th><th class="num">Growth</th><th class="num">Yield</th><th class="num">Total</th></tr></thead>
   <tbody>
@@ -94,8 +95,10 @@ simple average yield.</p>
 </table></div>
 <div class="callout tip">
   <span class="title">Enter your own expectations</span>
-  If you think the next 30 years will differ from 2000-2026 - for example higher bond yields than the low years of the
-  2010s - type your own growth and yield into the investment. The class history is still used in the down market.
+  Avg growth and Avg yield are computed from the performance history, so they are not typed in directly. If you think
+  the next 30 years will differ from 2000-2026 - for example higher bond yields than the low years of the 2010s -
+  upload a performance history with your own numbers (see <a href="#history">real market history</a>); the class's
+  averages, and every investment in it, follow. The down market still replays whichever history is loaded.
 </div>
 
 <h2 id="stitching">Stitching the history to cover the whole plan</h2>
@@ -110,7 +113,7 @@ always move together exactly as they did in real life: when stocks fall in 2008,
 <figure>
   <img src="assets/img/charts/market-normal-vs-down.svg" alt="Line chart comparing $1 million in a normal market and in a down market starting in 2008" width="760" height="360">
 </figure>
-<p>The <strong>down and flat market</strong> answers the question "what if the bad years come first?". The planner:</p>
+<p>The <strong>down market</strong> answers the question "what if the bad years come first?". The planner:</p>
 <ol>
   <li>blends the histories of the asset classes you actually own, weighted by today's balances;</li>
   <li>tries every possible starting year in the history and follows it for the length of your plan;</li>

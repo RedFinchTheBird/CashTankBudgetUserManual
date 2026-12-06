@@ -153,14 +153,14 @@ function investments() {
     b += grid(gx, c.y + 22, [['Account', 200], ['Type', 120], ['Trustee', 120]], [
       ['Alex IRA', 'IRA', 'Alex'], ['Jordan Roth', 'Roth', 'Jordan'], ['Joint Brokerage', 'Brokerage', 'Joint']], { selected: 0 });
     b += T(gx, c.y + 150, 'Investments in Alex IRA', { size: 11.5, weight: 600, color: COLOR.muted });
-    b += grid(gx, c.y + 158, [['Investment', 112], ['Ticker', 54], ['Asset class', 76], ['Growth', 54, 'right'], ['Yield', 48, 'right'], ['Mix', 42, 'right'], ['Basis', 66, 'right'], ['Balance', 72, 'right']], [
-      ['Total Stock Mkt', 'VTSAX', 'DomStocks', '', '', '60%', '$300,000', '$450,000'],
-      ['Total Bond Mkt', 'VBTLX', 'Bonds', '2.00%', '3.50%', '40%', '$280,000', '$300,000']], { extraRows: 2 });
+    b += grid(gx, c.y + 158, [['Investment', 112], ['Ticker', 54], ['Asset class', 76], ['Mix', 42, 'right'], ['Basis', 66, 'right'], ['Balance', 72, 'right']], [
+      ['Total Stock Mkt', 'VTSAX', 'DomStocks', '60%', '$300,000', '$450,000'],
+      ['Total Bond Mkt', 'VBTLX', 'Bonds', '40%', '$280,000', '$300,000']], { extraRows: 2 });
     b += T(gx + 524, c.y + 290, 'Mix total 100%', { anchor: 'end', size: 11, weight: 600, color: COLOR.greenDark });
     b += callout(gx, c.y + 310, 524, [
-      'Every investment needs an asset class. Leave Growth / Yield blank to use the class\'s long-run',
-      'average in a normal market. Mix = how new deposits are split; it must total 100% per account.',
-      'Starting basis is what you paid (for capital gains on taxable accounts).',
+      'Every investment needs an asset class, which supplies its growth and yield in a normal market (see the',
+      'Asset Classes screen). Mix = how new deposits are split; it must total 100% per account. Starting basis',
+      'is what you paid (for capital gains on taxable accounts).',
     ]);
     return b;
   });
@@ -168,7 +168,7 @@ function investments() {
 
 // Scenario banner shown at the top of Plan Results, with the Change Scenario button
 const SCENARIO_LINES = [
-  'Scenario #486  -  Down and Flat market  -  lasts through 2062 with $7,651,288',
+  'Scenario #486  -  Down market  -  lasts through 2062 with $7,651,288',
   'Alex retires 67, claims 70  -  Jordan retires 65, claims 70  -  Roth 24% bucket',
 ];
 
@@ -191,7 +191,7 @@ function scenarioDialog() {
 
   // Market filter and legend
   b += T(20, 136, 'Market:', { size: 12, weight: 600 });
-  [['All', false, 76], ['Normal', false, 132], ['Down and Flat', true, 210]].forEach(([label, on, x]) => {
+  [['All', false, 76], ['Normal', false, 132], ['Down', true, 210]].forEach(([label, on, x]) => {
     b += C(x, 132, 6, '#ffffff', { stroke: COLOR.slate, strokeWidth: 1.2 });
     if (on) b += C(x, 132, 3, ACTIVE);
     b += T(x + 11, 136, label, { size: 12 });
@@ -206,16 +206,16 @@ function scenarioDialog() {
     ['Jordan retires', 104, 'right'], ['Jordan claims', 104, 'right'], ['Roth', 74], ['Market', 124],
     ['Plan ends \u25BC', 90, 'right'], ['NAV at end \u25BC', 142, 'right']];
   const rows = [
-    ['\u2605', '482', '67', '70', '65', '70', 'None', 'Down and Flat', '2062', '$7,878,852'],
-    ['', '484', '67', '70', '65', '70', '22%', 'Down and Flat', '2062', '$7,764,310'],
-    ['', '476', '67', '70', '65', '67', 'None', 'Down and Flat', '2062', '$7,702,945'],
-    ['', '486', '67', '70', '65', '70', '24%', 'Down and Flat', '2062', '$7,651,288'],
-    ['', '478', '67', '70', '65', '67', '22%', 'Down and Flat', '2062', '$7,590,137'],
-    ['', '464', '67', '70', '63', '70', 'None', 'Down and Flat', '2062', '$7,433,906'],
-    ['', '428', '67', '67', '65', '70', 'None', 'Down and Flat', '2062', '$7,302,571'],
+    ['\u2605', '482', '67', '70', '65', '70', 'None', 'Down', '2062', '$7,878,852'],
+    ['', '484', '67', '70', '65', '70', '22%', 'Down', '2062', '$7,764,310'],
+    ['', '476', '67', '70', '65', '67', 'None', 'Down', '2062', '$7,702,945'],
+    ['', '486', '67', '70', '65', '70', '24%', 'Down', '2062', '$7,651,288'],
+    ['', '478', '67', '70', '65', '67', '22%', 'Down', '2062', '$7,590,137'],
+    ['', '464', '67', '70', '63', '70', 'None', 'Down', '2062', '$7,433,906'],
+    ['', '428', '67', '67', '65', '70', 'None', 'Down', '2062', '$7,302,571'],
     ['', '...', '', '', '', '', '', '', '', ''],
-    ['', '4', '62', '62', '60', '62', '22%', 'Down and Flat', '2050', '$0'],
-    ['', '6', '62', '62', '60', '62', '24%', 'Down and Flat', '2049', '$0'],
+    ['', '4', '62', '62', '60', '62', '22%', 'Down', '2050', '$0'],
+    ['', '6', '62', '62', '60', '62', '24%', 'Down', '2049', '$0'],
   ];
   b += grid(20, 152, cols, rows, { rowStyles: { 0: { fill: '#dcfce7', weight: 600 }, 8: { color: '#b91c1c' }, 9: { color: '#b91c1c' } } });
 
@@ -262,17 +262,19 @@ function referenceTable(active, title, cols, rows, note, H = 470) {
 function assetClasses() {
   return frame('Asset Classes', 'Asset Classes', 470, c => {
     let b = T(c.x, c.y + 14, 'Asset classes', { size: 11.5, weight: 600, color: COLOR.muted });
-    b += grid(c.x, c.y + 22, [['Asset class', 120], ['Growth box', 90], ['Yield box', 80]], [
-      ['DomStocks', '7a', '3a'], ['IntStocks', '7a', '3a'], ['MuniBonds', '7a', '2a'], ['Bonds', '7a', '3b'], ['Cash', '-', '2b'], ['Gold', '7a', '-']], { selected: 0 });
+    b += grid(c.x, c.y + 22, [['Asset class', 112], ['Growth box', 76], ['Yield box', 70], ['Avg growth', 80, 'right'], ['Avg yield', 72, 'right']], [
+      ['DomStocks', '7a', '3a', '6.49%', '1.75%'], ['IntStocks', '7a', '3a', '2.30%', '2.66%'], ['MuniBonds', '7a', '2a', '0.16%', '3.49%'],
+      ['Bonds', '7a', '3b', '-0.08%', '3.78%'], ['Cash', '-', '2b', '0.00%', '0.00%'], ['Gold', '7a', '-', '9.83%', '0.00%']], { selected: 0 });
     const gx = c.x + 310;
     b += T(gx, c.y + 14, 'Performance history: DomStocks (75 years)', { size: 11.5, weight: 600, color: COLOR.muted });
     b += grid(gx, c.y + 22, [['Year #', 60, 'right'], ['History year', 90, 'right'], ['Growth', 80, 'right'], ['Yield', 70, 'right']], [
       ['1', '2000', '-11.92%', '1.33%'], ['2', '2001', '-12.03%', '1.05%'], ['3', '2002', '-22.03%', '1.06%'], ['4', '2003', '29.50%', '1.85%'],
       ['...', '', '', ''], ['27', '2026 YTD', '11.27%', '0.92%'], ['28', '2000 again', '-11.92%', '1.33%']]);
     b += callout(c.x, c.y + 230, c.w, [
-      'Growth = price change, Yield = dividends or interest, both in percent per year. The boxes say where the',
-      'planner reports them on Form 1040 for taxable accounts (7a capital gain, 3a qualified dividends, 3b ordinary',
-      'dividends, 2b taxable interest, 2a tax-exempt interest).',
+      'Growth = price change, Yield = dividends or interest, both in percent per year. Avg growth / Avg yield are the',
+      'class\'s long-run averages over the performance history, read-only and used in a normal market. The boxes say',
+      'where the planner reports them on Form 1040 for taxable accounts (7a capital gain, 3a qualified dividends, 3b',
+      'ordinary dividends, 2b taxable interest, 2a tax-exempt interest).',
     ]);
     return b;
   });
